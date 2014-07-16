@@ -4,7 +4,7 @@ qArray.js facilitates item selection from an array in JavaScript by using "Linq"
 
 **Note:** To access qArray you have to use the qA() function and to select the result of an operation you have to invoke the ". toArray()" method.
 
-Example:
+Examples:
 
 **where()** - Filter the result of an array using an anonymous function with a condition.
 
