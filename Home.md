@@ -6,9 +6,10 @@ qArray.js facilitates item selection from an array in JavaScript by using "Linq"
 
 Example:
 
-`
-SmallJS.ready(function () {
+**where()** - Filter the result of an array using an anonymous function with a condition.
 
+```javascript
+  
         var users = [{ firstName: 'Joe', lastName: 'Flacco', age: 29 }, 
                      { firstName: 'George', lastName: 'Costanza', age: 40 },
                      { firstName: 'Leo', lastName: 'Messi', age: 27 },
@@ -19,9 +20,23 @@ SmallJS.ready(function () {
         qA(younger).forEach(function (o) {
 
             console.log(o.firstName + ' ' + o.lastName);
-                
+         
+        }); 
+ 
+```
 
-        });
+**select()** - Select elements of an array in a new format.
+```javascript
+     var users = [{ firstName: 'Joe', lastName: 'Flacco', age: 29 },
+                         { firstName: 'George', lastName: 'Costanza', age: 40 },
+                         { firstName: 'Leo', lastName: 'Messi', age: 27 },
+                         { firstName: 'Willie', lastName: 'Nelson', age: 81 }];
 
-    });
-`
+            var younger = qA(users).where(function (o) { return o.age < 30; })
+                                   .select(function (o) { return o.firstName + ' ' + o.lastName + '('+o.age+')'; })
+                                   .toArray();
+
+            qA(younger).forEach(function (o) { 
+                console.log(o); 
+            });
+```
