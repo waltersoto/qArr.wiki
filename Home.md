@@ -6,12 +6,7 @@ qArray.js facilitates item selection from an array in JavaScript by using "Linq"
 
 Example:
 
-`
-<script src="Scripts/smalljs.js"></script>
-<script src="Scripts/qArray.js"></script>
-<script type="text/javascript">
-
-    SmallJS.ready(function () {
+`SmallJS.ready(function () {
 
         var users = [{ firstName: 'Joe', lastName: 'Flacco', age: 29 }, 
                      { firstName: 'George', lastName: 'Costanza', age: 40 },
@@ -22,14 +17,9 @@ Example:
 
         qA(younger).forEach(function (o) {
 
-            Sj('y').appendText(o.firstName + ' ' + o.lastName)
-                   .appendText('<br />');
+            console.log(o.firstName + ' ' + o.lastName);
+                
 
         });
 
-    });
-
-</script>
- 
-<div id="y"></div>
-`
+    });`
