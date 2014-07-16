@@ -9,34 +9,31 @@ Examples:
 **where()** - Filter the result of an array using an anonymous function with a condition.
 
 ```javascript
-  
-        var users = [{ firstName: 'Joe', lastName: 'Flacco', age: 29 }, 
-                     { firstName: 'George', lastName: 'Costanza', age: 40 },
-                     { firstName: 'Leo', lastName: 'Messi', age: 27 },
-                     { firstName: 'Willie', lastName: 'Nelson', age: 81 }];
+ var users = [{ firstName: 'Joe', lastName: 'Flacco', age: 29 }, 
+              { firstName: 'George', lastName: 'Costanza', age: 40 },
+              { firstName: 'Leo', lastName: 'Messi', age: 27 },
+              { firstName: 'Willie', lastName: 'Nelson', age: 81 }];
 
-        var younger = qA(users).where(function (o) { return o.age < 30; }).toArray();
+var younger = qA(users).where(function (o) { return o.age < 30; }).toArray();
 
-        qA(younger).forEach(function (o) {
-
-            console.log(o.firstName + ' ' + o.lastName);
-         
-        }); 
+qA(younger).forEach(function (o) {
+    console.log(o.firstName + ' ' + o.lastName);  
+}); 
  
 ```
 
 **select()** - Select elements of an array in a new format.
 ```javascript
-     var users = [{ firstName: 'Joe', lastName: 'Flacco', age: 29 },
-                         { firstName: 'George', lastName: 'Costanza', age: 40 },
-                         { firstName: 'Leo', lastName: 'Messi', age: 27 },
-                         { firstName: 'Willie', lastName: 'Nelson', age: 81 }];
+var users = [{ firstName: 'Joe', lastName: 'Flacco', age: 29 },
+             { firstName: 'George', lastName: 'Costanza', age: 40 },
+             { firstName: 'Leo', lastName: 'Messi', age: 27 },
+             { firstName: 'Willie', lastName: 'Nelson', age: 81 }];
 
-            var younger = qA(users).where(function (o) { return o.age < 30; })
-                                   .select(function (o) { return o.firstName + ' ' + o.lastName + '('+o.age+')'; })
-                                   .toArray();
+var younger = qA(users).where(function (o) { return o.age < 30; })
+                       .select(function (o) { return o.firstName + ' ' + o.lastName + '('+o.age+')'; })
+                       .toArray();
 
-            qA(younger).forEach(function (o) { 
-                console.log(o); 
-            });
+qA(younger).forEach(function (o) { 
+    console.log(o); 
+});
 ```
