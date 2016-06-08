@@ -1,4 +1,4 @@
-# where() clause
+# qA().where()
 
 It is used to retrieve a subset of elements in an array filtered by the criteria in the where clause.
 
